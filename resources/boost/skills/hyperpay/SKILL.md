@@ -62,7 +62,9 @@ All requests are `application/x-www-form-urlencoded`; all responses are JSON.
 | `SD` / `RS` / `DS` | Schedule / reschedule / deschedule | `3D` / `RE` | Standalone 3DS / standalone risk |
 
 - Reversal is only legal on an uncaptured `PA`. Once funds moved (`DB`, `CP`, `CD`), use `RF`.
-- `merchantTransactionId` needs ≥ 8 characters.
+- `merchantTransactionId` is AN255 (`[\s\S]{8,255}`), 8–255 characters, and must be unique per
+  transaction — it is your reconciliation key. Never build it from a seconds-only timestamp
+  (`time()`): two checkouts in the same second get the same ID and break any unique index on it.
 - Amounts use a dot decimal separator and no thousands separator (`92.00`).
 - `notificationUrl` is deprecated. Configure webhooks in the merchant portal instead.
 

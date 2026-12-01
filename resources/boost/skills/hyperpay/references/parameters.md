@@ -14,7 +14,7 @@ Format notation: `A` = alphabetic, `N` = numeric, `AN` = alphanumeric, trailing 
 | `paymentType` | A2 | Required | `PA` `DB` `CD` `CP` `RV` `RF` |
 | `paymentBrand` | AN32 | Conditional | Payment method identifier |
 | `entityId` | AN32 | Conditional | Channel entity identifier |
-| `merchantTransactionId` | AN255 | Conditional | Your unique reference (minimum 8 chars) |
+| `merchantTransactionId` | AN255 | Conditional | Your unique reference, `[\s\S]{8,255}` (8–255 chars, any character); unique per transaction, used for reconciliation |
 | `merchantInvoiceId` | AN255 | Optional | Invoice identifier |
 | `merchantMemo` | AN255 | Optional | Free-text merchant note |
 | `descriptor` | AN127 | Optional | Name shown on the shopper's statement |
